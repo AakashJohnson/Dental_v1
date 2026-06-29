@@ -1,0 +1,6 @@
+-r requirements-docker.txt
+
+# Ultralytics/Torch do not currently provide a supported Python 3.14 Windows
+# runtime. On Python 3.14 this dependency is skipped and the service gracefully
+# falls back to mock detection. Use Python 3.12 or 3.13 for real YOLO inference.
+ultralytics==8.4.60; python_version < "3.14"

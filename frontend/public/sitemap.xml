@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dci-portal.gov.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dci-portal.gov.in/colleges</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dci-portal.gov.in/workflows</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dci-portal.gov.in/process</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dci-portal.gov.in/documents</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dci-portal.gov.in/regulations</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dci-portal.gov.in/inspection</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dci-portal.gov.in/about</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+</urlset>

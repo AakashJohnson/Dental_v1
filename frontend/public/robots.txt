@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep authenticated dashboard surfaces out of the index.
+Disallow: /dashboard
+Disallow: /walkthrough
+
+Sitemap: https://dci-portal.gov.in/sitemap.xml

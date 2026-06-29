@@ -1,0 +1,10 @@
+# Lightweight mock runtime. These versions provide Windows wheels for
+# Python 3.14 and also support the Python 3.12 Docker image.
+fastapi==0.136.3
+uvicorn[standard]==0.49.0
+pydantic==2.13.4
+pydantic-settings==2.13.1
+python-multipart==0.0.31
+pillow==12.2.0
+numpy==2.4.6
+motor==3.7.1

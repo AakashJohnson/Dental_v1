@@ -1,0 +1,83 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/dci_portal
+      JWT_SECRET: ${JWT_SECRET:-local-compose-secret-change-me}
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: http://localhost:5273
+      STORAGE_DIR: /app/uploads
+      PUBLIC_BASE_URL: http://localhost:5273
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend-uploads:/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  detection:
+    build:
+      context: ./detection-service
+      target: ${DETECTION_TARGET:-mock}
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      DETECT_BACKEND: ${DETECT_BACKEND:-mock}
+      YOLO_MODEL: ${YOLO_MODEL:-yolo11n.pt}
+      CONF_THRESHOLD: ${CONF_THRESHOLD:-0.35}
+      CORS_ORIGINS: http://localhost:5273
+      MONGO_URI: mongodb://mongo:27017/dci_portal
+      MONGO_DB: dci_portal
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_DETECT_API_URL: /detect
+    restart: unless-stopped
+    ports:
+      - "5273:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+      detection:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  backend-uploads:

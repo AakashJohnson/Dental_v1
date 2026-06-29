@@ -1,0 +1,63 @@
+# ── Dependencies / build output ──────────────────────────────
+node_modules/
+.vite/
+dist/
+
+# ── Environments & secrets (keep *.env.example tracked) ───────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+# NOTE: blanket "*.env" removed so ".env.example" files stay tracked.
+
+# ── Python / virtual environments ────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+
+# ── Backend runtime storage (uploaded / generated files) ─────
+backend/uploads/
+
+# ── OS metadata ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+
+# ── Large media (videos are never committed) ─────────────────
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wmv
+*.flv
+*.mpeg
+*.mpg
+*.3gp
+*.ts
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ── Throwaway test / POC artifacts ───────────────────────────
+poc/detection-service-poc/inputs/
+poc/detection-service-poc/outputs/
+**/test_input/
+**/test_output/
+**/test_inputs/
+**/test_outputs/
+**/.smoke/
+
+# NOTE: "*.md" / "**/*.md" and the blanket image ignores were REMOVED.
+# docs/ markdown and frontend/public images are necessary files and
+# MUST be committed. Throwaway frames live under the ignored outputs/
+# dirs above, so they stay out without a blanket image rule.
